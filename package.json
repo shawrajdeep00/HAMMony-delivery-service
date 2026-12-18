@@ -1,0 +1,14 @@
+{
+  "name": "hammony-delivery-service",
+  "private": true,
+  "description": "Compare domestic postage and coordinate parcel pickups, sorting and delivery in Hamm.",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node preview.mjs",
+    "test": "node test.mjs && node test.mjs --preview && node checks/checkout.mjs",
+    "build": "node build.mjs",
+    "build:hosting": "node build.mjs --hosting",
+    "check": "npm test && npm run build && node checks/verify.mjs"
+  }
+}

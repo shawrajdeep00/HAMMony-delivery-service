@@ -1,0 +1,5 @@
+# Optional render environment tested on Python 3.13 for Windows
+numpy==2.4.6
+Pillow==12.2.0
+opencv-python==4.13.0.92
+scipy==1.17.1

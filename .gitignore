@@ -1,0 +1,36 @@
+# Private runtime, credentials, local accounts, invitations and parcels
+.local/
+.env
+.env.*
+!.env.example
+.dev.vars*
+.wrangler/
+.openai/*
+!.openai/hosting.example.json
+*.sqlite*
+*.db
+*.db-*
+*.pem
+*.key
+*.log
+
+# dist/ contains the editable website. Ignore only the generated subdirectories.
+/dist/client/
+/dist/server/
+/dist/.openai/
+node_modules/
+coverage/
+
+# Optional film development
+.review/
+.media-tools/
+.venv/
+__pycache__/
+*.py[cod]
+film-source/*.wav
+*.tar
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

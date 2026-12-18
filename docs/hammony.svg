@@ -1,0 +1,40 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1280" height="330" viewBox="0 0 1280 330" role="img" aria-labelledby="name description">
+  <title id="name">HAMMony. Delivery, together.</title>
+  <desc id="description">Three parcels follow different routes into a shared hub. One route continues to the recipient.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2=".6">
+      <stop stop-color="#0b0c0e"/><stop offset="1" stop-color="#1b1d21"/>
+    </linearGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.25" fill="#ffffff" opacity=".14"/>
+    </pattern>
+    <g id="parcel" stroke="#18191c" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M-25 -13 0 -25 25 -13 0 0Z" fill="#ffd7aa"/>
+      <path d="M-25 -13 0 0V28L-25 14Z" fill="#cc8f5a"/>
+      <path d="M25 -13 0 0V28L25 14Z" fill="#aa683f"/>
+      <path d="M-13 -19 11 -6V5L16 2V-9L-8 -21Z" fill="#ff743d" stroke="none"/>
+      <path d="M-19 -3 -9 2V10L-19 5Z" fill="#fffdf5" stroke="none"/>
+    </g>
+  </defs>
+  <rect width="1280" height="330" rx="26" fill="url(#background)"/>
+  <rect x="638" y="12" width="624" height="306" rx="24" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="66" y="86" fill="#ff8956" font-weight="700" font-size="18" letter-spacing="3.1">MAKEATHON HAMM 2026</text>
+    <text x="59" y="193" font-size="106" fill="white" letter-spacing="-6.9"><tspan font-weight="bold">HAMM</tspan><tspan>ony</tspan><tspan font-weight="bold" fill="#ff743d">.</tspan></text>
+    <text x="67" y="254" font-size="34" fill="#d5d6d8" letter-spacing="-1">Delivery, together.</text>
+  </g>
+  <g stroke-width="5" fill="none" stroke-linecap="round">
+    <path d="M749 68H795C856 68 833 164 901 164" stroke="#aab4c2"/>
+    <path d="M749 164H901" stroke="#ff743d"/>
+    <path d="M749 260H795C856 260 833 164 901 164" stroke="#aab4c2"/>
+    <path d="M990 164H1136" stroke="#ff743d"/>
+  </g>
+  <use xlink:href="#parcel" x="713" y="68"/><use xlink:href="#parcel" x="713" y="164"/><use xlink:href="#parcel" x="713" y="260"/>
+  <circle cx="948" cy="164" r="70" fill="#191a1d" stroke="#813e26" stroke-width="2"/>
+  <circle cx="948" cy="164" r="55" fill="#ff743d"/>
+  <g fill="none" stroke="#171819" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M918 187V151L948 137 978 151V187ZM934 187V163H962V187M934 175H962"/>
+  </g>
+  <circle cx="1164" cy="164" r="44" fill="#25272b" stroke="#4e5056" stroke-width="2"/>
+  <path d="M1142 163 1164 144 1186 163M1148 159V182H1180V159M1160 182V169H1168V182" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
