@@ -1,0 +1,148 @@
+/* Photo measurement uses its own dialog so an unfinished booking remains intact. */
+#shipPopup {
+  width: min(95vw, 40rem);
+  max-width: 95vw;
+  max-height: 92dvh;
+  scrollbar-width: thin;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+#shipPopup::backdrop {
+  background: #1011129e;
+}
+#shipPopup .sh-head,
+#shipPopup .sh-align,
+#shipPopup .sh-file,
+#shipPopup .sh-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+#shipPopup .sh-head {
+  align-items: flex-start;
+}
+#shipPopup h2 {
+  font-size: clamp(1.48rem, 4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+}
+#shipPopup h2:focus {
+  outline: none;
+}
+#shipPopup .sh-caption {
+  font-weight: 750;
+  color: #a33b12;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+#shipPopup .sh-x {
+  background: #f1f1ef;
+  color: #171819;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 0;
+}
+#shipPopup .sh-step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-top: 18px;
+}
+#shipPopup .sh-step b {
+  background: #ffeadf;
+  border-radius: 50%;
+  color: #943109;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+#shipPopup .sh-step p {
+  margin: 0;
+  color: #363739;
+}
+#shipPopup .sh-align,
+#shipPopup .sh-file,
+#shipPopup .sh-actions {
+  flex-wrap: wrap;
+}
+#shipPopup .sh-file {
+  margin: 24px 0 16px;
+}
+#shipPopup .sh-actions {
+  margin-top: 16px;
+  justify-content: center;
+}
+#shipPopup .go {
+  flex: auto;
+  gap: 8px;
+  min-height: 48px;
+}
+#shipPopup .alt {
+  background: #efefed;
+  color: #171819;
+}
+#shipPopup .text {
+  font-weight: 650;
+  font-size: 0.92rem;
+  padding: 8px 2px;
+  color: #303234;
+  background: transparent;
+  min-height: 44px;
+}
+#shipPopup .text:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#shipPopup button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#shipPopup .sh-hint,
+#shipPopup small {
+  color: #565959;
+  font-size: 0.895rem;
+  margin-top: 10px;
+}
+#shipPopup .sh-legend {
+  margin-top: 14px;
+  min-height: 3em;
+  font-weight: 700;
+  color: #18191b;
+}
+#shipPopup .sh-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 42dvh;
+  background: #161718;
+  border-radius: 12px;
+  margin: 12px 0 8px;
+  cursor: crosshair;
+  touch-action: manipulation;
+  user-select: none;
+}
+#shipPopup [role='alert'] {
+  margin-top: 10px;
+  color: #9e330b;
+}
+#shipPopup [role='alert']:empty,
+#shipPopup [hidden] {
+  display: none;
+}
+@media (max-width: 480px) {
+  #shipPopup {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+  #shipPopup .sh-align {
+    gap: 4px 10px;
+  }
+  #shipPopup .sh-file {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

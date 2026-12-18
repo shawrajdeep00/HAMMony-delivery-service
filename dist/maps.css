@@ -1,0 +1,65 @@
+.map {
+  position: relative;
+}
+.tiles {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.tiles:active {
+  cursor: grabbing;
+}
+.maptools {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.maptools button {
+  background: white;
+  color: #131416;
+  padding: 8px 13px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #0002;
+  min-width: 40px;
+}
+.attrib {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: 12px;
+  padding: 3px 6px;
+  background: #fffe;
+  color: #222;
+}
+.stop,
+.hot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+.stop {
+  width: 32px;
+  height: 32px;
+  background: #ff652f;
+  border: 3px solid white;
+  box-shadow: 0 2px 9px #0006;
+  border-radius: 50%;
+}
+.hot {
+  background: radial-gradient(
+    circle,
+    #ec301b 0%,
+    #ff7b13cc 25%,
+    #ffdc2f91 48%,
+    #35cbba50 68%,
+    transparent 71%
+  );
+  border-radius: 50%;
+}

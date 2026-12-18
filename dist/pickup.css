@@ -1,0 +1,160 @@
+.shipment-form {
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+}
+.shipment-form [hidden] {
+  display: none !important;
+}
+.shipment-form .grid,
+.pickup-schedule {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.shipment-form > div,
+.shipment-form label,
+.pickup-schedule label {
+  min-width: 0;
+}
+.pickup-schedule {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+.pickup-schedule select,
+.shipment-form select {
+  padding-right: 20px;
+  text-overflow: ellipsis;
+}
+.parcel-method,
+.pin-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin: 18px 0 10px;
+  padding: 5px;
+  border-radius: 17px;
+  background: #eff0ee;
+}
+.parcel-method label,
+.pin-switch button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 48px;
+  line-height: 1.35;
+  padding: 9px 10px;
+  border-radius: 13px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: transparent;
+  color: #4d5053;
+  font-weight: 700;
+}
+.parcel-method label {
+  position: relative;
+}
+.parcel-method input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.parcel-method label:has(input:checked),
+.pin-switch button[aria-pressed='true'] {
+  background: #1b1c1e;
+  color: white;
+}
+.parcel-method label:has(input:focus-visible) {
+  outline: 3px solid #e56635;
+  outline-offset: 3px;
+}
+.shipment-form .pin-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  justify-content: space-between;
+}
+.pin-state small {
+  margin: 0;
+}
+.pin-state button {
+  padding: 9px 15px;
+}
+.pin-state small[data-set='true'],
+.shipment-form .pin-coords[data-set='true'] {
+  color: #116847;
+  font-weight: 700;
+}
+.shipment-form .pickup-fields {
+  border-block: 1px solid #e5e6e3;
+  margin-top: 16px;
+  padding: 0 0 18px;
+}
+.shipment-form .map {
+  height: clamp(280px, 38vh, 465px);
+  margin-top: 16px;
+}
+.shipment-form .map-card {
+  scroll-margin-top: 16px;
+}
+.shipment-form .address-list {
+  margin-top: 20px;
+}
+.shipment-form .address-list select {
+  font-size: 0.96rem;
+}
+.shipment-form .pickup-alert {
+  color: #92401e;
+}
+.shipment-form .pin-coords {
+  min-height: 1.45em;
+}
+.shipment-form .pin-switch button[data-set='true']::after {
+  content: '✓';
+  margin-left: 7px;
+  color: #0a7151;
+}
+.shipment-form .pin-switch button[data-set='true'][aria-pressed='true']::after {
+  color: #91f0c4;
+}
+.shipment-form .quote-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e6e3;
+}
+.shipment-form .quote-summary strong {
+  font-size: 1.4rem;
+  letter-spacing: -0.04em;
+}
+.shipment-form .quote-summary small {
+  margin-top: 1px;
+}
+@media (max-height: 760px) {
+  .shipment-form .sticky {
+    position: static;
+  }
+}
+@media (max-width: 900px) {
+  .shipment-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shipment-form .map {
+    height: clamp(280px, 45svh, 440px);
+  }
+}
+@media (max-width: 540px) {
+  .pickup-schedule,
+  .shipment-form .handoff-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .parcel-method label,
+  .pin-switch button {
+    font-size: 0.88rem;
+    padding-inline: 5px;
+  }
+}

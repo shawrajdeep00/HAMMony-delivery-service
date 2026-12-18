@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08090a">
+  <meta name="description" content="Compare domestic parcel prices from multiple carriers, choose home delivery or hub collection in Hamm and follow your parcels through local sorting.">
+  <title>HAMMony. — Delivery, together.</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="media/manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="media/product.webp?v=4" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="impact.css">
+  <script defer src="streets.js"></script>
+  <script defer src="impact.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7.3 4.7A1.1 1.1 0 0 1 9 3.8l12 7.3a1.05 1.05 0 0 1 0 1.8L9 20.2a1.1 1.1 0 0 1-1.7-.9Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8.2 5v14m7.6-14v14" stroke-width="3.5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.1"/><circle cx="12" cy="6.8" r="1.45" stroke="none" fill="currentColor"/><path d="m6.8 9.2 5.2 1 5.2-1M12 10.4v3l-2.8 4.3M12 13.4l2.8 4.3"/></symbol>
+    <symbol id="more" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="voice" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+  </defs></svg>
+  <a class="skip" href="#journey">Skip the introduction</a>
+  <header id="mast">
+    <div class="wrap bar">
+      <a href="#overview" class="brand" aria-label="HAMMony home"><span><b>HAMM</b>ony<i></i></span><small>Delivery, together.</small></a>
+      <nav id="nav" aria-label="Primary">
+        <a href="#journey">How it works</a>
+        <a href="#options">Pickup &amp; returns</a>
+        <a href="/team">Team portal</a>
+        <a href="#impact">Impact</a>
+        <a href="#questions">FAQ</a>
+      </nav>
+      <div class="actions">
+        <button class="icon access" aria-label="Accessibility settings" title="Accessibility settings" data-open="settings"><svg><use href="#person"/></svg></button>
+        <a class="button compact white" id="accountLink" href="/app#login">Sign in</a>
+        <button id="menu" class="icon" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="overview" aria-labelledby="headline">
+      <div class="scene">
+        <video id="drive" muted playsinline loop preload="metadata" poster="media/product.webp?v=4" aria-hidden="true" src="media/product.mp4?v=4"></video>
+      </div>
+      <div class="wrap lead">
+        <h1 id="headline">Delivery,<br>together<span>.</span></h1>
+        <p>Compare prices from different couriers. Choose home delivery or collect parcels at the hub.</p>
+        <div class="hero-actions">
+          <a class="button orange" href="/app#send">Compare prices</a>
+          <button class="watch" data-open="film"><span><svg><use href="#play"/></svg></span>Watch the film</button>
+        </div>
+      </div>
+      <div class="wrap edge">
+        <a class="scroll" href="#journey"><span></span>Scroll to explore</a>
+        <div class="playback">
+          <button class="icon" id="sound" aria-label="Turn on music" title="Turn on music"><svg aria-hidden="true"><use href="#quiet"/></svg></button>
+          <button class="motion icon" aria-label="Pause motion" title="Pause motion"><svg><use href="#pause"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section class="journey wrap block" id="journey" aria-labelledby="jtitle">
+      <div class="intro reveal">
+        <div><p class="eyebrow">How it works</p><h2 id="jtitle">From pickup<br>to your door<span>.</span></h2></div>
+        <p>Choose a carrier for each parcel. At the hub, we sort parcels by destination so one courier can bring them to your door in a single visit.</p>
+      </div>
+      <div class="gallery reveal" aria-label="Delivery stages">
+        <article class="frame selected" data-role="recipient">
+          <img src="media/recipient.webp" alt="A resident receiving both parcels together at her door" loading="lazy" decoding="async">
+          <h3><button aria-controls="stage3" aria-expanded="true"><span>Your inbox</span><i><svg><use href="#more"/></svg></i></button></h3>
+          <div class="frameCopy" id="stage3"><p>Keep parcels from different carriers in one place. Check which have reached the hub and which are out for delivery.</p><a href="/app#orders">My parcels</a></div>
+        </article>
+        <article class="frame" data-role="carrier">
+          <img src="media/carrier.webp" alt="An operator scanning a parcel at a sorting bench" loading="lazy" decoding="async">
+          <h3><button aria-controls="stage1" aria-expanded="false"><span>At the hub</span><i><svg><use href="#more"/></svg></i></button></h3>
+          <div class="frameCopy" id="stage1"><p>The hub team records each handover, sorts parcels for collection and groups home deliveries by destination.</p><a href="/team#hub">Open sorting hub</a></div>
+        </article>
+        <article class="frame" data-role="courier">
+          <img src="media/courier.webp" alt="A courier on an electric cargo bike at dusk" loading="lazy" decoding="async">
+          <h3><button aria-controls="stage2" aria-expanded="false"><span>On the road</span><i><svg><use href="#more"/></svg></i></button></h3>
+          <div class="frameCopy" id="stage2"><p>Couriers use the map to find their next stop and mark parcels as delivered at the door.</p><a href="/team#courier">Open courier map</a></div>
+        </article>
+        <article class="frame" data-role="city">
+          <img src="media/city.webp" alt="A view over a German city centre at blue hour" loading="lazy" decoding="async">
+          <h3><button aria-controls="stage4" aria-expanded="false"><span>Across Hamm</span><i><svg><use href="#more"/></svg></i></button></h3>
+          <div class="frameCopy" id="stage4"><p>See where deliveries cluster across Hamm. Warmer colours on the map show areas with more parcels.</p><a href="/team#heat">View delivery heatmap</a></div>
+        </article>
+      </div>
+      <div class="stages" aria-label="Select delivery stage">
+        <button aria-pressed="true" aria-label="Your inbox"></button><button aria-pressed="false" aria-label="At the hub"></button><button aria-pressed="false" aria-label="On the road"></button><button aria-pressed="false" aria-label="Across Hamm"></button>
+      </div>
+    </section>
+    <section class="options wrap block" id="options" aria-labelledby="options-heading">
+      <div class="route-preview reveal" aria-hidden="true">
+        <div class="model-screen">
+          <svg class="scan-art" viewBox="0 0 560 530" fill="none">
+            <defs>
+              <linearGradient id="tape" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffac76"/><stop offset="1" stop-color="#f16123"/></linearGradient>
+              <pattern id="grain" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M1 0v4" stroke="#fff" stroke-opacity=".04"/></pattern>
+            </defs>
+            <g stroke="none">
+              <path d="M78 201 328 91 487 159 238 285Z" fill="#dfa87b"/>
+              <path d="M78 201 238 285 238 449 78 358Z" fill="#865638"/>
+              <path d="M238 285 487 159 487 327 238 449Z" fill="#b8794f"/>
+              <path d="M78 201 328 91 487 159 487 327 238 449 78 358Z" fill="url(#grain)"/>
+              <path d="M184 154 228 135 388 209 344 231Z" fill="#ffa473"/>
+              <path d="M344 231 388 209 388 375 344 397Z" fill="url(#tape)"/>
+              <path d="M101 242 182 285 182 357 101 311Z" fill="#f3e7d9"/>
+              <path d="M116 290v14m4-12v14m8-10v14m6-10v14m5-12v14m10-8v14m5-11v14m8-10v14m6-11v14" stroke="#342e29" stroke-width="3"/>
+              <path d="m115 265 41 22m-41-12 25 14" stroke="#342e29" stroke-width="4"/>
+              <path d="m441 271 0 29m-12-10 12-19 12 7m-39 7v29m-12-10 12-19 12 7m-24 23 51-25" stroke="#39291d" stroke-width="4"/>
+            </g>
+            <path d="M26 143v-40h40m427 0h40v40M26 393v40h40m427 0h40v-40" stroke="#fff" stroke-width="3"/>
+            <g class="cal-line"><path d="M33 264H526" stroke="#ff9a5d" stroke-width="3"/><path d="M45 264H512" stroke="#ffe0bd" stroke-width="1"/></g>
+          </svg>
+          <div class="measurement"><span>32.5 cm</span><span>21 cm</span><span>16 cm</span></div>
+        </div>
+      </div>
+      <div class="option-text reveal">
+        <p class="eyebrow">Pickup &amp; returns</p>
+        <h2 id="options-heading">Plans change<span>.</span></h2>
+        <div class="option-entry">
+          <h3>Need a pickup?</h3>
+          <p>Choose a day and time in Hamm. Once the hub confirms your request, add a shipping label and have your pickup code ready.</p>
+          <a href="/app?pickup=1#send">Arrange a pickup</a>
+        </div>
+        <div class="option-entry">
+          <h3>Won’t be home?</h3>
+          <p>Choose hub collection when booking. Check My parcels before you leave to see whether your parcel is ready.</p>
+          <a href="/app?collect=1#send">Choose hub collection</a>
+        </div>
+        <div class="option-entry">
+          <h3>Sending something back?</h3>
+          <p>Returning a parcel to a seller in Hamm? Check their instructions first. If you need your own label, compare prices for the return.</p>
+          <a href="/app?return=1#send">Send or return a parcel</a>
+        </div>
+      </div>
+    </section>
+    <section class="impact block" id="impact" aria-labelledby="ititle">
+      <div class="wrap impactGrid">
+        <div class="info reveal">
+          <p class="eyebrow">Route comparison</p>
+          <h2 id="ititle">Same parcels.<br>Fewer stops<span>.</span></h2>
+          <p>See how the number of stops changes when two carriers each have a parcel for the same three homes.</p>
+          <div class="switch" aria-label="Compare delivery routes" role="group"><button aria-pressed="false" data-mode="separate">Separate routes</button><button aria-pressed="true" data-mode="shared">Shared route</button></div>
+          <div class="stat" aria-live="polite" aria-atomic="true"><div><strong id="visits">3</strong> doorstep visits</div><p id="routeCopy">One cargo bike visits each address once with both parcels.</p></div>
+        </div>
+        <figure class="model reveal">
+          <canvas id="cityMap" width="1000" height="810" role="img" aria-label="Illustrated streets with one cargo bike connecting the hub and three delivery addresses."></canvas>
+          <figcaption><span>Hamm-Mitte · Illustrative route</span><button class="motion icon" aria-label="Pause motion" title="Pause motion"><svg><use href="#pause"/></svg></button></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="calculator" class="wrap block" aria-labelledby="calc-title"></section>
+    <section class="wrap block pilot" id="questions" aria-labelledby="ptitle">
+      <div class="pilotPhoto reveal"><img src="media/city.webp" alt="" loading="lazy"></div>
+      <div class="pilotCopy reveal">
+        <p class="eyebrow">Common questions</p>
+        <h2 id="ptitle">Sending in Hamm<span>.</span></h2>
+        <div class="answers">
+          <details open><summary>How do I compare prices?</summary><p>Enter the weight and outside dimensions of your packed parcel. We’ll show eligible couriers, prices and estimated times to the hub.</p></details>
+          <details><summary>Can you pick it up from me?</summary><p>For a sender in Hamm, choose pickup, mark the collection point and request a date and time. Follow the request in My parcels. A courier can collect the labelled parcel once the team has arranged pickup.</p></details>
+          <details><summary>Where do I pay?</summary><p>Buy the label on the carrier’s website, then register its tracking number in My parcels. Where online postage is available, you can also review a current rate and pay through Stripe. Postage covers the journey to the hub.</p></details>
+          <details><summary>What happens at the hub?</summary><p>When your parcel arrives, the team records the handover and sorts it for collection or home delivery. Check My parcels for updates and the six-digit handoff code. Share it with the recipient so they can confirm delivery or collection.</p></details>
+          <details><summary>Why combine deliveries?</summary><p>Hamm’s 2018 ICEM study estimated 4,000 parcels a day in Hamm-Mitte. Bringing parcels for the same home together can save a second trip to that door.</p></details>
+        </div>
+        <p class="source">Local context from the ICEM final report, Hamm, July 2018, pp. 80–82.</p>
+      </div>
+    </section>
+    <section class="wrap closing reveal" aria-labelledby="last">
+      <h2 id="last">Your delivery.<br>Your call<span>.</span></h2>
+      <div><p>Have your parcel’s weight and measurements ready? Find a carrier for your next delivery.</p><a class="button orange" href="/app#send">Compare prices</a></div>
+    </section>
+  </main>
+  <footer class="wrap"><a class="brand" href="#overview" aria-label="HAMMony home"><span><b>HAMM</b>ony<i></i></span></a><div class="operations" role="navigation" aria-label="Operations"><a href="/app#register">Create account</a><a href="/team#hub">Staff sign-in</a><a href="/team#courier">Courier sign-in</a></div><button class="quiet" data-open="settings">Accessibility</button></footer>
+  <dialog id="settings" aria-labelledby="settingsHeading">
+    <div class="dialogBar"><h2 id="settingsHeading">Accessibility</h2><button class="icon dismiss" aria-label="Close settings"><svg><use href="#close"/></svg></button></div>
+    <p>Adjust how this page looks and moves on your device.</p>
+    <label><span>Easy Mode<small>Show every step in a simple list and stop motion.</small></span><input type="checkbox" id="easy"></label>
+    <label><span>Large text</span><input type="checkbox" id="large"></label>
+    <label><span>High contrast</span><input type="checkbox" id="contrast"></label>
+    <label><span>Reduce motion</span><input type="checkbox" id="reduced"></label>
+    <div class="dialogFoot"><button class="quiet" id="speak"><svg><use href="#voice"/></svg><span>Read overview aloud</span></button><button class="button compact white dismiss">Done</button></div>
+    <span id="speakStatus" role="status"></span>
+  </dialog>
+  <dialog id="film" aria-labelledby="filmTitle">
+    <div class="dialogBar"><h2 id="filmTitle">How HAMMony works · 30s</h2><button class="icon dismiss" aria-label="Close film"><svg><use href="#close"/></svg></button></div>
+    <video id="story" playsinline controls preload="none" poster="media/film.webp" aria-label="How HAMMony works in 30 seconds" src="media/film.mp4?v=4"></video>
+    <details><summary>Film description</summary><p>A sender measures a 2 kg parcel and compares four prices. They choose a courier, pin a home in Hamm and request delivery between 16:00 and 18:00. They buy a label addressed to the sorting hub and register the tracking number. At the hub, a parcel from another courier is going to the same door. A courier follows the map, brings both by cargo bike and confirms the handoff with a code. The beat resolves into a doorbell and the HAMMony logo. All instructions appear on screen.</p></details>
+  </dialog>
+</body></html>

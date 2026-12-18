@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.webp binary
+*.mp4 binary
+*.ttf binary
+*.png binary
+*.jpg binary
+# Preserve the upstream font notice verbatim.
+dist/media/manrope-OFL.txt -whitespace
