@@ -1,6 +1,6 @@
 // Run after node build.mjs. No credential, provider or private hosting project needed.
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,7 +20,7 @@ const browserFiles = readdirSync(client, { recursive: true, withFileTypes: true 
 for (const path of browserFiles) {
   const name = relative(client, path);
   assert(!name.split(sep).some(part => part.startsWith('.')), 'Hidden client file: ' + name);
-  assert.match(name, /\.(css|js|html|ttf|svg|txt|mp4|webp)$/);
+  if (name !== join('data', 'hamm.json')) assert.match(name, /\.(css|js|html|ttf|svg|txt|mp4|webp)$/);
   assert.equal(hash(path), hash(join('dist', name)), 'Build drift: ' + name);
   if (name.endsWith('.js')) {
     const result = spawnSync(process.execPath, ['--check', path], { encoding: 'utf8' });
@@ -52,16 +52,44 @@ assert.deepEqual(quotes({ ...box, weight: 0 }), []);
 assert.deepEqual(quotes({ ...box, length: 300 }), []);
 
 const { DB, sqlite } = openDatabase();
-const env = { DB, OPERATOR_EMAIL: 'owner@example.invalid',
-  ASSETS: { fetch: async request => new Response(new URL(request.url).pathname) } };
-const call = (path, headers = {}, method = 'GET') =>
-  worker.fetch(new Request('https://local.invalid' + path, { method, headers }), env);
-const owner = { 'oai-authenticated-user-id': 'local-owner', 'oai-authenticated-user-email': env.OPERATOR_EMAIL };
+const origin = 'https://local.invalid';
+const token = randomBytes(32).toString('hex');
+const password = randomUUID();
+const env = {
+  DB,
+  OPERATOR_EMAIL: 'owner@example.invalid',
+  OWNER_SETUP_HASH: createHash('sha256').update(token).digest('hex'),
+  OWNER_SETUP_UNTIL: Date.now() + 60_000,
+  ASSETS: {
+    async fetch(request) {
+      const {pathname} = new URL(request.url);
+      if (pathname === '/data/hamm.json') return new Response(text(asset('data/hamm.json')));
+      return new Response(pathname);
+    },
+  },
+};
+const call = (path, headers = {}, method = 'GET', body) =>
+  worker.fetch(new Request(origin + path, {
+    method, headers: { origin, 'content-type':'application/json', ...headers },
+    body: body && JSON.stringify(body),
+  }), env);
 try {
+  assert.equal(await (await call('/')).text(), '/index.html');
   for (const route of ['/app','/team']) assert.equal(await (await call(route)).text(), route + '.html');
   assert.equal((await call('/api')).status, 401);
+  assert.equal((await call('/geocode')).status, 401);
   assert.equal((await (await call('/account')).json()).user, null);
+  assert.equal((await call('/account', {}, 'POST', {action:'reset',token,password})).status,200);
+  const login = await call('/account', {}, 'POST', {
+    action:'login',email:env.OPERATOR_EMAIL,password,owner:true,
+  });
+  assert.equal(login.status,200);
+  const owner = {cookie:login.headers.get('set-cookie').split(';')[0]};
   assert.equal((await (await call('/account', owner)).json()).user.role, 'owner');
+  const address = {street:'Theodor-Heuss-Platz 16', zip:'59065', city:'Hamm'};
+  const location = await call('/geocode', owner, 'POST', address);
+  assert.equal(location.status,200);
+  assert.deepEqual(await location.json(),{...address,lat:51.677311,lng:7.821631});
   const snapshot = await (await call('/api', owner)).json();
   assert.equal(snapshot.role, 'owner');
   assert.equal(snapshot.checkoutMode, null);

@@ -6,7 +6,7 @@
 
 [Run locally](#run-locally) · [Explore the portals](#explore-the-portals) · [Follow a parcel](docs/OPERATIONS.md) · [Find the code](#find-the-code) · [Hosting](docs/DEPLOYMENT.md) · [Watch the 30-second film](dist/media/film.mp4)
 
-> **What works on a fresh clone?** Accounts, stored parcels, price estimates, pickup requests, sorting, courier assignment, handoff codes and the delivery heatmap all work locally. The preview uses SQLite and a development owner identity. It makes no payment or label purchases. Live service requires a staffed hub, carrier and merchant accounts, and a configured deployment.
+> **Try the entire journey locally.** Start the preview, sign in with email and password and follow [two shipments from intake to handoff](docs/OPERATIONS.md). The preview saves accounts and parcels in SQLite. The sample workflow uses no paid services. For a hosted instance, [deploy the application and its database](docs/DEPLOYMENT.md) with Cloudflare Workers and D1.
 
 ## How a parcel moves
 
@@ -27,32 +27,32 @@ flowchart LR
     I --> J
 ```
 
-**The label and the final address serve different purposes.** The carrier transports the parcel to the hub. A separate local record tells the team where to deliver it or who will collect it. The rate comparison covers the carrier leg to the hub. The app does not collect a separate fee for local pickup or final delivery.
+**Address the carrier label to the receiving hub.** HAMMony keeps the recipient’s address with the order for the final journey. The rate comparison covers the carrier leg to the hub. The app does not collect a separate fee for local pickup or final delivery.
 
 ## Run locally
 
-Install **Node.js 24** with npm and Git. The app uses the built-in `node:sqlite` module, native browser APIs and plain JavaScript. No package installation, database server or API keys are needed for the preview. Python and FFmpeg are optional tools for re-rendering the films.
+Install **Node.js 24** with npm and Git. The app uses the built-in `node:sqlite` module, native browser APIs and plain JavaScript. The local application needs no external database or merchant keys. Python and FFmpeg are optional tools for re-rendering the films.
 
 ```sh
 git clone https://github.com/shawrajdeep00/HAMMony-delivery-service.git
 cd HAMMony-delivery-service
 node --version
-npm start
+npm run setup:local
 ```
 
-Open **[http://127.0.0.1:4189/](http://127.0.0.1:4189/)**. Use that exact host and port. The server checks its Host header and the application needs its API routes. Opening an HTML file directly will skip those routes.
+**First visit as the owner** — The setup command starts the local server and prints a private setup link. Open that link to create the password for `operator@localhost.invalid`. Use the [administrator sign-in](http://127.0.0.1:4189/team?owner=1) for later visits. A fresh database has no default password or automatic login. Setup cannot replace an existing owner.
 
-1. Open [Compare prices](http://127.0.0.1:4189/app#send). Enter **30 × 20 × 10 cm** and **2 kg**, then select **Compare prices**. The first screen asks for measurements before showing any carrier names.
-2. Choose a service. Try **Pickup in Hamm** to see available dates and windows. Enter addresses and place the appropriate map pins. **Save and review** stores a draft.
-3. For an end-to-end trial, use the [two-parcel walkthrough](docs/OPERATIONS.md). It supplies fictional inputs, explains how to open separate profiles for each role and shows how to complete the journey with local references and no purchases.
+**First visit as a customer** — Open [Create account](http://127.0.0.1:4189/app#register) in a separate browser profile. To try the customer flow alone, start the preview with `npm start` and skip owner setup. Drafts and price estimates work before a hub is configured.
 
-Press **Ctrl+C** to stop. Local records persist in `.local/parcels.sqlite`. Set `HAMMONY_QA=1` before starting for a separate practice database. The automated tests use independent in-memory databases.
+1. Open [Compare prices](http://127.0.0.1:4189/app#send). Try **41.5 × 25 × 12.5 cm** and **8.5 kg**. The form starts empty. Select **Compare prices** to see available services and estimated delivery times.
+2. Choose a service and select **Pickup in Hamm**. Enter the sender and recipient addresses. HAMMony automatically identifies each building and displays it on the map. **Save and review** stores a draft.
+3. To practice approval, delivery, collection and handoff codes without buying postage, follow the [operator walkthrough](docs/OPERATIONS.md). Use its example contacts and addresses only in local preview.
 
-> The preview supplies an owner identity on loopback. Keep it on your own machine. For another user's view, open [Create account](http://127.0.0.1:4189/app#register) in a separate browser profile. Ordinary tabs share the same login.
+Keep the preview on [http://127.0.0.1:4189/](http://127.0.0.1:4189/). Opening an HTML file directly skips the API routes. Press **Ctrl+C** to stop and run `npm start` to return to the same database. Local records persist in `.local/parcels.sqlite`. Set `HAMMONY_QA=1` before both setup and startup to use a separate QA database. Each browser profile shares one session across its tabs.
 
 ## Explore the portals
 
-The following links open the local server after `npm start`. On a hosted instance, use the same path after the site's domain. **Refresh** a queue after another person updates a parcel.
+The following links open the local server while it is running. On a hosted instance, use the same path after the site's domain. **Refresh** a queue after another person updates a parcel.
 
 | Who | Where to go | What to do |
 | --- | --- | --- |
@@ -60,18 +60,24 @@ The following links open the local server after `npm start`. On a hosted instanc
 | Sender | [Register](http://127.0.0.1:4189/app#register) · [Sign in](http://127.0.0.1:4189/app#login) · [Send](http://127.0.0.1:4189/app#send) | Compare eligible services by price and estimated transit, choose a carrier and save delivery details. |
 | Sender | [Pickup](http://127.0.0.1:4189/app?pickup=1#send) · [Collection](http://127.0.0.1:4189/app?collect=1#send) · [Return](http://127.0.0.1:4189/app?return=1#send) | Preselect how to hand over the parcel, how the recipient gets it, or whether it is a return. |
 | Sender | [My parcels](http://127.0.0.1:4189/app#orders) | Request pickup, reschedule, register postage, retrieve codes and follow the history. |
-| Owner | [Team](http://127.0.0.1:4189/team#people) · [Sorting](http://127.0.0.1:4189/team#hub) | Configure the receiving hub, create single-use staff and courier invitations and revoke access. |
+| Owner | [Admin sign-in](http://127.0.0.1:4189/team?owner=1) · [Team](http://127.0.0.1:4189/team#people) · [Sorting](http://127.0.0.1:4189/team#hub) | Configure the receiving hub, create single-use staff and courier invitations and revoke access. |
 | Hub staff | [Pickups](http://127.0.0.1:4189/team#pickups) · [Sorting](http://127.0.0.1:4189/team#hub) · [Deliveries](http://127.0.0.1:4189/team#courier) | Approve pickup windows, match labels, record arrival, sort, assign drivers and confirm collection. |
 | Courier | [Assigned pickups](http://127.0.0.1:4189/team#pickups) · [Delivery stops](http://127.0.0.1:4189/team#courier) | Find assigned stops on the map, start a visit, report an issue, retry and confirm a handoff. |
 | Owner and hub staff | [Heatmap](http://127.0.0.1:4189/team#heat) | Examine home-delivery density by area and receipt period. New databases have no sample deliveries. |
 
 ### Details worth knowing
 
-- **Measurement.** The optional photo tool estimates two sides from a top-down image and the long edge of a blank 85.6 mm card. The image stays in the browser. Enter the height and weight separately and verify the measurements.
-- **Service area.** Drop-off senders can be in Germany. The final recipient, local pickup point and receiving hub are in Hamm. Enter the address before placing a pin. Editing the address can clear the pin. You can also pan with the arrow keys and press Enter to pin.
-- **Postage.** [The tariff table](dist/rates.js) stores dated estimates and links to the sources. The server rechecks parcel eligibility. Carrier transit begins at acceptance. The pickup window and local handoff preference are separate. A connected Shippo account can return a different set of purchasable rates.
-- **Handoffs.** An approved pickup needs a label before dispatch. The courier checks the sender's six-digit pickup code. At hub receipt, HAMMony issues a fresh code that the sender shares with the recipient. Each code is consumed at its handoff.
-- **Maps and privacy.** The route view groups stops by address. The staff heatmap groups received home deliveries into geographic cells. The landing-page route illustration uses a separate canvas. It does not display live orders.
+- **Measurements** — Enter the outside dimensions in centimetres or millimetres and packed weight in kilograms or grams. Decimal commas and points are accepted. Changing the unit preserves the physical measurement. The form calculates volume in litres. The optional photo tool estimates two sides from a top-down image and the long edge of a blank 85.6 mm card. The image stays in the browser. Check both estimates and enter height and weight separately.
+- **Postage** — [The tariff table](dist/rates.js) compares standard tracked domestic drop-off services. It checks each carrier’s weight, size and girth limits and explains exclusions. The current model handles parcels up to 20 kg for DPD, 25 kg for Hermes, 31.5 kg for DHL and 40 kg for GLS, subject to dimensions. Freight, irregular parcels and direct carrier collection are outside this comparison. HAMMony pickup is a separate local service. Confirm final rates, packaging and content restrictions with the carrier.
+- **Service area** — Senders using drop-off can be elsewhere in Germany. The recipient and any local pickup address must match Hamm’s [building address index](tools/addresses/README.md). Enter the street, house number, postcode and city. Correct an unmatched address using a suggestion or by checking the spelling. The server verifies each match before saving.
+- **Handoffs** — An approved pickup needs a label before dispatch. The courier checks the sender’s six-digit pickup code. At hub receipt, HAMMony issues a fresh code that the sender shares with the recipient. Each code works once.
+- **Maps and privacy** — Route views group stops by address. The staff heatmap groups received home deliveries into geographic cells. The application resolves address text itself. OpenStreetMap receives tile requests for the viewed area. The homepage route illustration runs independently of live orders.
+
+### Sign-in and recovery
+
+All roles use HAMMony email and password sign-in. Customers register themselves. Staff and couriers follow a private, single-use invitation from the owner. The owner account requires a separate first-time setup. Sessions last up to 12 hours.
+
+**Forgot password?** requests a single-use link valid for 30 minutes on a deployment with a configured mail sender. The owner may also use the separate one-time recovery code issued during setup, if configured. That code expires 90 days after enrolment or on a password reset. Resetting a password invalidates existing sessions, outstanding links and the recovery code. See [account recovery](docs/OPERATIONS.md#account-recovery) for prerequisites.
 
 ## Find the code
 
@@ -81,14 +87,15 @@ The following links open the local server after `npm start`. On a hosted instanc
 | Route illustration or impact calculator | [streets.js](dist/streets.js), [impact.js](dist/impact.js), [impact.css](dist/impact.css) |
 | Customer or team navigation | [app.html](dist/app.html), [team.html](dist/team.html), [app.js](dist/app.js), [app.css](dist/app.css) |
 | Sign-in, invitations or role checks | [portals.js](dist/portals.js) and [accounts.mjs](accounts.mjs) |
-| Parcel sizing, rates or address pins | [shipping.js](dist/shipping.js), [rates.js](dist/rates.js), [pickup.js](dist/pickup.js), [maps.js](dist/maps.js) |
+| Parcel sizing and rates | [shipping.js](dist/shipping.js), [rates.js](dist/rates.js), [rate checks](checks/rates.mjs) |
+| Address matching and maps | [pickup.js](dist/pickup.js), [maps.js](dist/maps.js), [geocode.mjs](geocode.mjs), [index refresh guide](tools/addresses/README.md) |
 | Status rules, dispatch or proof codes | [api.mjs](api.mjs) and the [state diagram](docs/ARCHITECTURE.md#parcel-lifecycle) |
 | Stripe checkout, Shippo labels or callbacks | [commerce.mjs](commerce.mjs), [webhook.mjs](webhook.mjs), [checkout tests](checks/checkout.mjs) |
 | Database structure or local server | [SQL migrations](drizzle/), [database.mjs](database.mjs), [preview.mjs](preview.mjs) |
 | Worker packaging and continuous integration | [build.mjs](build.mjs), [project checks](.github/workflows/checks.yml), [build verification](checks/verify.mjs) |
 | The two videos and their soundtracks | [Finished assets](dist/media/) and [film production guide](film-source/README.md) |
 
-**Edit the tracked source files** directly under `dist/` and `dist/media/`. Only `dist/client/`, `dist/server/` and `dist/.openai/` are generated. Keep the parent directory when cleaning the build.
+**Edit the tracked source files** directly under `dist/` and `dist/media/`. `dist/client/` and `dist/server/` are generated during the build. Preserve the parent `dist/` directory.
 
 Read the [architecture guide](docs/ARCHITECTURE.md) for the HTTP actions, database tables, status transitions, payment retries and an example change to pickup windows.
 
@@ -96,19 +103,19 @@ Read the [architecture guide](docs/ARCHITECTURE.md) for the HTTP actions, databa
 
 | Command | Result |
 | --- | --- |
-| `npm start` | Starts the loopback preview with an automatically migrated SQLite database. |
-| `npm test` | Runs [parcel and role tests](test.mjs) in isolated and shared-preview identity modes, then [simulated checkout](checks/checkout.mjs). |
-| `npm run build` | Rebuilds the public client and Worker. A private hosting manifest is optional. |
-| `npm run check` | Runs tests, builds the project and verifies client assets, film hashes, rates, Worker routes and documentation links. |
-| `npm run build:hosting` | Requires a configured private Sites manifest and packages the schema for that deployment. |
+| `npm run setup:local` | Starts a local preview with a private first-owner setup link. |
+| `npm start` | Starts the loopback preview and applies pending SQLite migrations. |
+| `npm test` | Runs the test suite. See [package.json](package.json) for the exact command list. |
+| `npm run build` | Rebuilds the client and Worker from tracked sources. |
+| `npm run check` | Runs tests, builds the project and checks assets, film hashes, routes and documentation links. |
 
-The [GitHub Actions workflow](.github/workflows/checks.yml) runs the checks on pull requests into `main` and pushes to `main`. It also compiles the Python sources for syntax checking. The checkout tests simulate provider responses and signed events, including retries. They never charge a card or buy a label.
+For a targeted check, run `node checks/geocode.mjs`, `node checks/recovery.mjs`, `node checks/rates.mjs`, `node test.mjs` or `node checks/checkout.mjs`. The [continuous integration workflow](.github/workflows/checks.yml) checks the project on pull requests into `main` and pushes to `main`. Simulated checkout tests exercise retries without charging a card or buying a label.
 
 ## Hosting and service readiness
 
-The hosted app uses a Worker and D1. A deployment needs a trusted identity gateway, a private operator setting and a verified receiving hub. The optional merchant path uses Shippo for live rates and labels and Stripe Checkout for payment. Read the [hosting and payment guide](docs/DEPLOYMENT.md) before connecting any services.
+The full application targets **Cloudflare Workers and D1**. Follow [Deployment](docs/DEPLOYMENT.md) to configure `wrangler.jsonc`, migrate the database, provision the owner and manage secrets. Configure a verified sender for password reset emails. Keep credentials, one-time links, recovery codes, databases and customer records outside version control.
 
-Hub staff and couriers carry out the physical steps. Account recovery, email verification, automated invitations and SMS notifications are outside this version. Manual tracking registration alone does not verify payment. The public source contains no production database, private deployment ID, owner address or merchant keys.
+Before taking bookings, configure an authorised receiving hub and arrange staff and courier coverage. Optional integrated checkout uses Shippo for live rates and labels and Stripe Checkout for payment. Actual service availability depends on the connected carrier accounts. Manual tracking registration alone cannot verify payment. The owner delivers invitation links privately. Automatic email verification at registration and SMS notifications are outside this version.
 
 ## Project background and credits
 

@@ -5,8 +5,9 @@
 !.env.example
 .dev.vars*
 .wrangler/
-.openai/*
-!.openai/hosting.example.json
+wrangler.live.jsonc
+/.openai/
+/_site/
 *.sqlite*
 *.db
 *.db-*
@@ -17,7 +18,7 @@
 # dist/ contains the editable website. Ignore only the generated subdirectories.
 /dist/client/
 /dist/server/
-/dist/.openai/
+/dist/.*/
 node_modules/
 coverage/
 

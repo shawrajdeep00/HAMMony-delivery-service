@@ -3,12 +3,17 @@
   "private": true,
   "description": "Compare domestic postage and coordinate parcel pickups, sorting and delivery in Hamm.",
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "start": "node preview.mjs",
-    "test": "node test.mjs && node test.mjs --preview && node checks/checkout.mjs",
-    "build": "node build.mjs",
-    "build:hosting": "node build.mjs --hosting",
-    "check": "npm test && npm run build && node checks/verify.mjs"
+    "setup:local": "node tools/setup-local.mjs",
+    "test": "node test.mjs && node test.mjs --preview && node checks/checkout.mjs && node checks/geocode.mjs && node checks/rates.mjs && node checks/recovery.mjs",
+    "build": "node build.mjs && node tools/edge.mjs",
+    "check": "npm test && npm run build && node checks/verify.mjs && node checks/edge.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
   }
 }
