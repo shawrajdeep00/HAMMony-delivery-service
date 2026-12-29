@@ -541,3 +541,42 @@ button:disabled {
     min-height: 46px;
   }
 }
+
+/* Parcel measurements and comparison */
+.comparison #offers { margin-top:0; scroll-margin-top:16px }
+#size select { width:auto; margin:0; padding:11px 12px; min-height:46px; cursor:pointer }
+.measure-title { margin:20px 0 12px; border-top:1px solid #e3e3df; padding-top:16px }
+.measurements, .weigh, .parcel-totals { display:grid; gap:12px }
+.measurements { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.measurement { min-width:0 }
+.measure-input { display:block; position:relative }
+.measure-input input { font-variant-numeric:tabular-nums; padding-right:2.9rem }
+.measure-input > span { position:absolute; top:50%; right:.7rem; transform:translateY(-50%); pointer-events:none; font-size:.84rem; color:#626465; font-weight:600 }
+#photo { gap:8px; margin-top:8px; min-height:42px }
+.weigh { grid-template-columns:minmax(0,1fr) auto; align-items:end; margin:16px 0 20px }
+#size .weigh select { height:calc(1.5rem + 28px) }
+.parcel-totals { grid-template-columns:repeat(2,minmax(0,1fr)); padding:16px 18px; border-radius:16px; background:#f5f5f3; color:#55585a; font-size:.875rem; font-weight:600 }
+.parcel-totals strong { display:block; color:#171819; font-size:1.2rem; letter-spacing:-.03em; font-variant-numeric:tabular-nums }
+.parcel-totals > div + div { border-left:1px solid #d9dad6; padding-left:16px }
+#size > small { text-align:center; margin-top:12px }
+.quoted-parcel { color:#242527; margin:10px 0; font-weight:700; font-variant-numeric:tabular-nums }
+.comparison .offer h3 { font-size:1.2rem; letter-spacing:-.035em }
+.comparison .offer p { color:#393a3b }
+.excluded { border-top:1px solid #dededb; margin-top:20px; padding-top:18px }
+.excluded summary { color:#242527; font-weight:700 }
+.excluded p { font-size:.925rem; margin-top:12px }
+.excluded a { text-underline-offset:2px }
+.practice-note { padding:12px 16px; margin-bottom:22px; background:#fff1e9; color:#733518; border-radius:12px; font-size:.94rem; line-height:1.5 }
+@media (max-width:480px) {
+  .measurements { gap:8px }
+  .measure-input input { padding-right:2.3rem }
+  .measure-input > span { right:.5rem; font-size:.78rem }
+  #size .weigh select { height:calc(1.5rem + 24px) }
+  .parcel-totals { padding:14px 12px; gap:8px }
+  .parcel-totals > div + div { padding-left:12px }
+}
+@media (max-width:365px) {
+  .measurements { grid-template-columns:minmax(0,1fr) }
+  .measurements .measurement { display:grid; align-items:center; grid-template-columns:5rem minmax(0,1fr) }
+  .measurements input { margin-top:0 }
+}

@@ -1,6 +1,7 @@
 // Run with node checks/checkout.mjs. Only the provider boundary is mocked.
 import assert from 'node:assert/strict';
-import { createHmac, randomUUID } from 'node:crypto';
+import { createHash, createHmac, randomBytes, randomUUID } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { account } from '../accounts.mjs';
 import { api } from '../api.mjs';
 import { openDatabase } from '../database.mjs';
@@ -8,17 +9,18 @@ import { handleWebhook } from '../webhook.mjs';
 
 const { DB, sqlite } = openDatabase(':memory:');
 const origin = 'https://portal.example.invalid';
+const setupToken = randomBytes(32).toString('hex');
+const password = randomUUID();
 const env = {
   DB,
+  HAMM_DATA: JSON.parse(readFileSync(new URL('../dist/data/hamm.json', import.meta.url), 'utf8')),
   OPERATOR_EMAIL: 'owner@example.invalid',
+  OWNER_SETUP_HASH: createHash('sha256').update(setupToken).digest('hex'),
+  OWNER_SETUP_UNTIL: Date.now() + 60_000,
   CHECKOUT_MODE: 'test',
   SHIPPO_API_KEY: ['shippo', 'test', 'fixture'].join('_'),
   STRIPE_SECRET_KEY: ['sk', 'test', 'fixture'].join('_'),
   STRIPE_WEBHOOK_SECRET: 'whsec_' + randomUUID(),
-};
-const owner = {
-  'oai-authenticated-user-id': 'local-owner',
-  'oai-authenticated-user-email': env.OPERATOR_EMAIL,
 };
 const hub = {
   name: 'QA hub',
@@ -37,11 +39,9 @@ const sender = {
 };
 const recipient = {
   name: 'QA private recipient',
-  street: 'QA-DESTINATION-ONLY 303',
-  zip: '59065',
+  street: 'Ostenallee 12a',
+  zip: '59063',
   city: 'Hamm',
-  lat: 51.678,
-  lng: 7.82,
 };
 
 function request(path, headers, body) {
@@ -157,6 +157,15 @@ function signedEvent() {
 const originalFetch = globalThis.fetch;
 globalThis.fetch = mockProvider;
 try {
+  const setup = await account(request('/account', {}, {
+    action: 'reset', token: setupToken, password,
+  }), env);
+  assert.equal(setup.status, 200);
+  const login = await account(request('/account', {}, {
+    action: 'login', email: env.OPERATOR_EMAIL, password, owner: true,
+  }), env);
+  assert.equal((await login.json()).user.role, 'owner');
+  const owner = { cookie: login.headers.get('set-cookie').split(';')[0] };
   await parcel(owner, { action: 'configure', hub });
   const signup = await account(
     request('/account', {}, {
@@ -177,9 +186,10 @@ try {
     from: sender,
     to: recipient,
     carrier: 'DPD',
-    parcel: { length: 30, width: 20, height: 10, weight: 2 },
+    parcel: { length: 41.5, width: 20, height: 10, weight: 8.5 },
   });
   const { id } = draft.orders[0];
+  assert.deepEqual(draft.orders[0].to, { ...recipient, lat: 51.683697, lng: 7.828773 });
   const send = (action, fields, status) => parcel(customer, { action, id, ...fields }, status);
   const current = async () => (await parcel(customer)).orders[0];
   assert.equal(draft.checkoutMode, 'test');
@@ -189,6 +199,8 @@ try {
   assert.deepEqual(rates.map((item) => item.id), [rate.object_id]);
   assert.deepEqual((await send('liveRates')).rates, rates);
   assert.equal(shipments.length, 1);
+  assert.equal(shipments[0].parcels[0].weight, '8.5');
+  assert.equal(shipments[0].parcels[0].length, '41.5');
   assert.equal(shipments[0].address_from.street1, sender.street);
   assert.equal(shipments[0].address_to.street1, hub.street);
   assert.equal(shipments[0].address_to.street2, id);

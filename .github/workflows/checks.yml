@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      - name: Test both identity modes and verify the build
+      - name: Test the portals, database, address lookup, checkout and public assets
         run: npm run check
       - name: Check Python source syntax
         run: python3 -m compileall -q film-source

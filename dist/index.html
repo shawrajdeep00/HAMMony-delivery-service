@@ -164,8 +164,8 @@
         <p class="eyebrow">Common questions</p>
         <h2 id="ptitle">Sending in Hamm<span>.</span></h2>
         <div class="answers">
-          <details open><summary>How do I compare prices?</summary><p>Enter the weight and outside dimensions of your packed parcel. We’ll show eligible couriers, prices and estimated times to the hub.</p></details>
-          <details><summary>Can you pick it up from me?</summary><p>For a sender in Hamm, choose pickup, mark the collection point and request a date and time. Follow the request in My parcels. A courier can collect the labelled parcel once the team has arranged pickup.</p></details>
+          <details open><summary>How do I compare prices?</summary><p>Enter your parcel’s packed weight and outside dimensions. We’ll compare each courier’s size and weight limits, then show prices and estimated times to the hub for eligible services.</p></details>
+          <details><summary>Can you pick it up from me?</summary><p>Choose pickup in Hamm and enter both addresses, including house numbers and postcodes. The map finds each address automatically. Request a date and time, then check My parcels for confirmation and your pickup code.</p></details>
           <details><summary>Where do I pay?</summary><p>Buy the label on the carrier’s website, then register its tracking number in My parcels. Where online postage is available, you can also review a current rate and pay through Stripe. Postage covers the journey to the hub.</p></details>
           <details><summary>What happens at the hub?</summary><p>When your parcel arrives, the team records the handover and sorts it for collection or home delivery. Check My parcels for updates and the six-digit handoff code. Share it with the recipient so they can confirm delivery or collection.</p></details>
           <details><summary>Why combine deliveries?</summary><p>Hamm’s 2018 ICEM study estimated 4,000 parcels a day in Hamm-Mitte. Bringing parcels for the same home together can save a second trip to that door.</p></details>
@@ -178,7 +178,17 @@
       <div><p>Have your parcel’s weight and measurements ready? Find a carrier for your next delivery.</p><a class="button orange" href="/app#send">Compare prices</a></div>
     </section>
   </main>
-  <footer class="wrap"><a class="brand" href="#overview" aria-label="HAMMony home"><span><b>HAMM</b>ony<i></i></span></a><div class="operations" role="navigation" aria-label="Operations"><a href="/app#register">Create account</a><a href="/team#hub">Staff sign-in</a><a href="/team#courier">Courier sign-in</a></div><button class="quiet" data-open="settings">Accessibility</button></footer>
+  <footer class="wrap">
+    <a class="brand" href="#overview" aria-label="HAMMony home"><span><b>HAMM</b>ony<i></i></span></a>
+    <div class="operations" role="navigation" aria-label="Accounts">
+      <a href="/app#login">Customer sign-in</a>
+      <a href="/app#register">Create account</a>
+      <a href="/team#login">Courier sign-in</a>
+      <a href="/team#hub">Staff sign-in</a>
+      <a href="/team?owner=1">Admin sign-in</a>
+    </div>
+    <button class="quiet" data-open="settings">Accessibility</button>
+  </footer>
   <dialog id="settings" aria-labelledby="settingsHeading">
     <div class="dialogBar"><h2 id="settingsHeading">Accessibility</h2><button class="icon dismiss" aria-label="Close settings"><svg><use href="#close"/></svg></button></div>
     <p>Adjust how this page looks and moves on your device.</p>
@@ -192,6 +202,6 @@
   <dialog id="film" aria-labelledby="filmTitle">
     <div class="dialogBar"><h2 id="filmTitle">How HAMMony works · 30s</h2><button class="icon dismiss" aria-label="Close film"><svg><use href="#close"/></svg></button></div>
     <video id="story" playsinline controls preload="none" poster="media/film.webp" aria-label="How HAMMony works in 30 seconds" src="media/film.mp4?v=4"></video>
-    <details><summary>Film description</summary><p>A sender measures a 2 kg parcel and compares four prices. They choose a courier, pin a home in Hamm and request delivery between 16:00 and 18:00. They buy a label addressed to the sorting hub and register the tracking number. At the hub, a parcel from another courier is going to the same door. A courier follows the map, brings both by cargo bike and confirms the handoff with a code. The beat resolves into a doorbell and the HAMMony logo. All instructions appear on screen.</p></details>
+    <details><summary>Film description</summary><p>A sender measures a parcel and compares four prices. They choose a courier, check the destination on a map of Hamm and request delivery between 16:00 and 18:00. They buy a label addressed to the sorting hub and register the tracking number. At the hub, a parcel from another courier is going to the same door. A courier follows the map, brings both by cargo bike and confirms the handoff with a code. The beat resolves into a doorbell and the HAMMony logo. All instructions appear on screen.</p></details>
   </dialog>
 </body></html>

@@ -166,6 +166,7 @@ export async function commerce(request, env, user, body) {
     const row = await read('SELECT revision, payload FROM orders WHERE id = ? AND owner = ?', id, user);
     check(row, 'Parcel not found.', 404);
     const order = JSON.parse(row.payload);
+    check(!order.practice, 'Test parcels are excluded from postage and payment.', 403);
     const pending = order.checkout === 'pending';
     const changed = 'This parcel changed. Refresh your parcels before continuing.';
     const currentRevision = row.revision;
