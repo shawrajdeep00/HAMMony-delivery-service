@@ -4,6 +4,19 @@
 
 Deploy **one Cloudflare Worker with a D1 database and static assets**. The Worker serves the homepage, both portals, the films, address lookup, account and parcel requests, and signed payment callbacks. The operator controls the Cloudflare account, database and secrets. Keep staging and production on separate Workers with separate databases and provider credentials.
 
+## Automatic releases
+
+The [GitHub Actions workflow](../.github/workflows/checks.yml) checks pull requests and pushes to `main`. Only a passing push on the original repository's `main` branch can start a production release. Manual workflow dispatch runs tests only. A failed test leaves the previous version online.
+
+1. Review the changes, especially the workflow, build scripts and lockfile. Merge into `main`.
+2. In [Actions](https://github.com/shawrajdeep00/HAMMony-delivery-service/actions/workflows/checks.yml), watch `verify` and then `deploy`. Production jobs run one at a time. A superseded commit skips the upload.
+3. The deployment builds the tested commit, uses [the release configuration script](../tools/production.mjs) to bind the existing EU D1 database and publishes the Worker and assets together. It preserves runtime variables and secrets. Keep database schema changes separate. Review, back up and apply compatible migrations before merging code that depends on them.
+4. [Live checks](../checks/live.mjs) compare [release.txt](https://hammony.quaint-squid.workers.dev/release.txt) with the Git commit, compare the homepage and portals with the build, verify anonymous access restrictions and request a short range from both films. A failure at this stage means the upload already happened. Inspect the live version and follow [Recovery](#recovery) if needed. Reverting the bad commit on `main` also triggers a tested release.
+
+The `production` GitHub environment allows only the `main` branch. Its encrypted secrets are `CLOUDFLARE_ACCOUNT_ID`, `HAMMONY_D1_ID` and `CLOUDFLARE_API_TOKEN`. Use a Cloudflare account token with Individual Workers Editor limited to `hammony`. For rotation, replace the environment secret, verify the next push and then revoke the old token. Keep app secrets and user records in Cloudflare. Do not enable a second deployment pipeline for the same Worker.
+
+The workflow uses standard Ubuntu runners on a public repository and saves no build artifacts. Check [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions) before making the repository private. [Workers Free](https://developers.cloudflare.com/workers/platform/pricing/) and [D1 Free](https://developers.cloudflare.com/d1/platform/pricing/) have separate runtime limits.
+
 ## Build from a clean clone
 
 Use Node.js 24 and npm. Run these commands from the repository root.

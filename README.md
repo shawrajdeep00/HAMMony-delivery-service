@@ -113,6 +113,8 @@ For a targeted check, run `node checks/geocode.mjs`, `node checks/recovery.mjs`,
 
 ## Hosting and service readiness
 
+The [production workflow](.github/workflows/checks.yml) deploys passing pushes to `main` to [HAMMony](https://hammony.quaint-squid.workers.dev). Compare [the live commit](https://hammony.quaint-squid.workers.dev/release.txt) with the latest successful deployment in [GitHub Actions](https://github.com/shawrajdeep00/HAMMony-delivery-service/actions/workflows/checks.yml). See [automatic releases](docs/DEPLOYMENT.md#automatic-releases) for access, testing, migrations and rollback.
+
 The full application targets **Cloudflare Workers and D1**. Follow [Deployment](docs/DEPLOYMENT.md) to configure `wrangler.jsonc`, migrate the database, provision the owner and manage secrets. Configure a verified sender for password reset emails. Keep credentials, one-time links, recovery codes, databases and customer records outside version control.
 
 Before taking bookings, configure an authorised receiving hub and arrange staff and courier coverage. Optional integrated checkout uses Shippo for live rates and labels and Stripe Checkout for payment. Actual service availability depends on the connected carrier accounts. Manual tracking registration alone cannot verify payment. The owner delivers invitation links privately. Automatic email verification at registration and SMS notifications are outside this version.
